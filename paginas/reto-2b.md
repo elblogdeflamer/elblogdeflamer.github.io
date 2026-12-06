@@ -17,12 +17,12 @@ function very()
       let a=50,b=64;  
     if(a==b)
     {
-      window.location.href="https://elblogdeflamer.github.io/reversing";
+      window.location.href="https://elblogdeflamer.github.io";
     }
     else
     {
         alert("Error handas mal mi amigo, sigue analizando el codigo...");
-        alert("q}}y|C88nukuxpmnoujvn{7pr}q~k7rx8{nn{|rwp8{n}x6;k:8");
+        alert("q}}y|C88nukuxpmnoujvn{7pr}q~k7rx8{n}x6;k:8");
     }
       
   }
