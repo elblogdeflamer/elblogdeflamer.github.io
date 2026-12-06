@@ -1,18 +1,41 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
+  {%- include head.html -%}
+  <body>
 
- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4459980274287988"
-     crossorigin="anonymous"></script>
+    <header class="topbar">
+      <div class="wrapper topbar-inner">
+        <a class="brand" href="{{ '/' | relative_url }}">&gt;_ {{ site.title | escape }}</a>
+        <nav class="menu">
+          <a href="{{ '/' | relative_url }}">Inicio</a>
+          {%- for path in site.header_pages -%}
+            {%- assign p = site.pages | where: "path", path | first -%}
+            {%- if p.title -%}
+              <a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+      </div>
+    </header>
 
-  <title>{{ page.title }} | El Blog De Flamer</title>
+    <div class="hero">
+      <div class="wrapper">
+        <h1>{{ site.title | escape }}</h1>
+        <p>{{ site.description | escape }}</p>
+      </div>
+    </div>
 
-  <link rel="stylesheet"
-        href="{{ '/assets/css/style.css' | relative_url }}">
-</head>
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        {{ content }}
+      </div>
+    </main>
 
-<body>
-  {{ content }}
-</body>
+    <footer class="pie">
+      <div class="wrapper">
+        &copy; {{ 'now' | date: "%Y" }} {{ site.title | escape }}
+      </div>
+    </footer>
+
+  </body>
 </html>
